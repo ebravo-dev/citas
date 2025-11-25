@@ -58,14 +58,14 @@ export default function AppointmentForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <label htmlFor="customer_name" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="customer_name" className="block text-sm font-medium text-gray-300">
           Nombre completo *
         </label>
         <input
           type="text"
           id="customer_name"
           {...register('customer_name')}
-          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
         />
         {errors.customer_name && (
           <p className="mt-1 text-sm text-red-600">{errors.customer_name.message}</p>
@@ -73,14 +73,14 @@ export default function AppointmentForm({
       </div>
 
       <div>
-        <label htmlFor="customer_email" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="customer_email" className="block text-sm font-medium text-gray-300">
           Email *
         </label>
         <input
           type="email"
           id="customer_email"
           {...register('customer_email')}
-          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
         />
         {errors.customer_email && (
           <p className="mt-1 text-sm text-red-600">{errors.customer_email.message}</p>
@@ -88,14 +88,14 @@ export default function AppointmentForm({
       </div>
 
       <div>
-        <label htmlFor="customer_phone" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="customer_phone" className="block text-sm font-medium text-gray-300">
           Teléfono
         </label>
         <input
           type="tel"
           id="customer_phone"
           {...register('customer_phone')}
-          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
         />
         {errors.customer_phone && (
           <p className="mt-1 text-sm text-red-600">{errors.customer_phone.message}</p>
@@ -103,13 +103,13 @@ export default function AppointmentForm({
       </div>
 
       <div>
-        <label htmlFor="provider_id" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="provider_id" className="block text-sm font-medium text-gray-300">
           Proveedor
         </label>
         <select
           id="provider_id"
           {...register('provider_id', { valueAsNumber: true })}
-          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
         >
           <option value="">Seleccionar proveedor</option>
           {providers?.map((provider) => (
@@ -124,13 +124,13 @@ export default function AppointmentForm({
       </div>
 
       <div>
-        <label htmlFor="service_id" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="service_id" className="block text-sm font-medium text-gray-300">
           Servicio
         </label>
         <select
           id="service_id"
           onChange={handleServiceChange}
-          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
         >
           <option value="">Seleccionar servicio</option>
           {services?.map((service) => (
@@ -146,14 +146,14 @@ export default function AppointmentForm({
       </div>
 
       <div>
-        <label htmlFor="title" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="title" className="block text-sm font-medium text-gray-300">
           Título de la cita *
         </label>
         <input
           type="text"
           id="title"
           {...register('title')}
-          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
         />
         {errors.title && (
           <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
@@ -162,14 +162,14 @@ export default function AppointmentForm({
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label htmlFor="start_time" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="start_time" className="block text-sm font-medium text-gray-300">
             Fecha y hora de inicio *
           </label>
           <input
             type="datetime-local"
             id="start_time"
             {...register('start_time', { valueAsDate: true })}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
           />
           {errors.start_time && (
             <p className="mt-1 text-sm text-red-600">{errors.start_time.message}</p>
@@ -177,14 +177,14 @@ export default function AppointmentForm({
         </div>
 
         <div>
-          <label htmlFor="end_time" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="end_time" className="block text-sm font-medium text-gray-300">
             Fecha y hora de fin *
           </label>
           <input
             type="datetime-local"
             id="end_time"
             {...register('end_time', { valueAsDate: true })}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
           />
           {errors.end_time && (
             <p className="mt-1 text-sm text-red-600">{errors.end_time.message}</p>
@@ -193,14 +193,14 @@ export default function AppointmentForm({
       </div>
 
       <div>
-        <label htmlFor="description" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="description" className="block text-sm font-medium text-gray-300">
           Descripción
         </label>
         <textarea
           id="description"
           rows={3}
           {...register('description')}
-          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
         />
         {errors.description && (
           <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>
@@ -208,14 +208,14 @@ export default function AppointmentForm({
       </div>
 
       <div>
-        <label htmlFor="notes" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="notes" className="block text-sm font-medium text-gray-300">
           Notas adicionales
         </label>
         <textarea
           id="notes"
           rows={2}
           {...register('notes')}
-          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-100 shadow-sm focus:border-blue-500 focus:ring-blue-500"
         />
         {errors.notes && (
           <p className="mt-1 text-sm text-red-600">{errors.notes.message}</p>
@@ -227,7 +227,7 @@ export default function AppointmentForm({
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
+            className="px-4 py-2 text-sm font-medium text-gray-300 bg-gray-700 border border-gray-600 rounded-md hover:bg-gray-600"
           >
             Cancelar
           </button>

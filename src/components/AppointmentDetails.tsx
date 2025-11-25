@@ -31,14 +31,14 @@ export default function AppointmentDetails({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+      <div className="bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex justify-between items-start mb-4">
-            <h2 className="text-2xl font-bold text-gray-900">{appointment.title}</h2>
+            <h2 className="text-2xl font-bold text-gray-100">{appointment.title}</h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600"
+              className="text-gray-400 hover:text-gray-200"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -55,52 +55,52 @@ export default function AppointmentDetails({
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-sm font-medium text-gray-500">Fecha y hora de inicio</p>
-                <p className="mt-1 text-lg text-gray-900">
+                <p className="text-sm font-medium text-gray-400">Fecha y hora de inicio</p>
+                <p className="mt-1 text-lg text-gray-100">
                   {dayjs(appointment.start_time).format('DD/MM/YYYY HH:mm')}
                 </p>
               </div>
 
               <div>
-                <p className="text-sm font-medium text-gray-500">Fecha y hora de fin</p>
-                <p className="mt-1 text-lg text-gray-900">
+                <p className="text-sm font-medium text-gray-400">Fecha y hora de fin</p>
+                <p className="mt-1 text-lg text-gray-100">
                   {dayjs(appointment.end_time).format('DD/MM/YYYY HH:mm')}
                 </p>
               </div>
             </div>
 
             <div>
-              <p className="text-sm font-medium text-gray-500">Duración</p>
-              <p className="mt-1 text-gray-900">
+              <p className="text-sm font-medium text-gray-400">Duración</p>
+              <p className="mt-1 text-gray-100">
                 {dayjs(appointment.end_time).diff(dayjs(appointment.start_time), 'minutes')} minutos
               </p>
             </div>
 
             {appointment.description && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Descripción</p>
-                <p className="mt-1 text-gray-900">{appointment.description}</p>
+                <p className="text-sm font-medium text-gray-400">Descripción</p>
+                <p className="mt-1 text-gray-100">{appointment.description}</p>
               </div>
             )}
 
-            <div className="border-t pt-4">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">Información del cliente</h3>
+            <div className="border-t border-gray-700 pt-4">
+              <h3 className="text-lg font-semibold text-gray-100 mb-3">Información del cliente</h3>
               
               <div className="space-y-2">
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Nombre</p>
-                  <p className="mt-1 text-gray-900">{appointment.customer_name}</p>
+                  <p className="text-sm font-medium text-gray-400">Nombre</p>
+                  <p className="mt-1 text-gray-100">{appointment.customer_name}</p>
                 </div>
 
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Email</p>
-                  <p className="mt-1 text-gray-900">{appointment.customer_email}</p>
+                  <p className="text-sm font-medium text-gray-400">Email</p>
+                  <p className="mt-1 text-gray-100">{appointment.customer_email}</p>
                 </div>
 
                 {appointment.customer_phone && (
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Teléfono</p>
-                    <p className="mt-1 text-gray-900">{appointment.customer_phone}</p>
+                    <p className="text-sm font-medium text-gray-400">Teléfono</p>
+                    <p className="mt-1 text-gray-100">{appointment.customer_phone}</p>
                   </div>
                 )}
               </div>
@@ -108,22 +108,22 @@ export default function AppointmentDetails({
 
             {appointment.notes && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Notas</p>
-                <p className="mt-1 text-gray-900">{appointment.notes}</p>
+                <p className="text-sm font-medium text-gray-400">Notas</p>
+                <p className="mt-1 text-gray-100">{appointment.notes}</p>
               </div>
             )}
 
-            <div className="text-xs text-gray-400 pt-4 border-t">
+            <div className="text-xs text-gray-500 pt-4 border-t border-gray-700">
               <p>Creada: {dayjs(appointment.created_at).format('DD/MM/YYYY HH:mm')}</p>
               <p>Actualizada: {dayjs(appointment.updated_at).format('DD/MM/YYYY HH:mm')}</p>
             </div>
           </div>
 
-          <div className="flex justify-end space-x-3 mt-6 pt-6 border-t">
+          <div className="flex justify-end space-x-3 mt-6 pt-6 border-t border-gray-700">
             {appointment.status !== 'cancelled' && onCancel && (
               <button
                 onClick={onCancel}
-                className="px-4 py-2 text-sm font-medium text-red-600 bg-white border border-red-600 rounded-md hover:bg-red-50"
+                className="px-4 py-2 text-sm font-medium text-red-400 bg-gray-700 border border-red-600 rounded-md hover:bg-red-900/30"
               >
                 Cancelar cita
               </button>
@@ -138,7 +138,7 @@ export default function AppointmentDetails({
             )}
             <button
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
+              className="px-4 py-2 text-sm font-medium text-gray-300 bg-gray-700 border border-gray-600 rounded-md hover:bg-gray-600"
             >
               Cerrar
             </button>

@@ -69,7 +69,7 @@ export default function CalendarView({
   };
 
   return (
-    <div className="h-[700px] bg-white p-4 rounded-lg shadow">
+    <div className="h-[700px] bg-gray-800 p-4 rounded-lg shadow-xl">
       <Calendar
         localizer={localizer}
         events={events}
