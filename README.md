@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sistema de Agendamiento de Citas
 
-## Getting Started
+Sistema completo de calendario y reservas construido con Next.js, TypeScript, React Big Calendar, TanStack Query, y SQLite.
 
-First, run the development server:
+## Características
+
+- 📅 Calendario interactivo con vistas mensual, semanal y diaria
+- ✨ Crear, editar y cancelar citas
+- 👥 Gestión de proveedores y servicios
+- ⏰ Validación de disponibilidad y detección de conflictos
+- 🎨 Interfaz moderna con Tailwind CSS
+- 💾 Base de datos SQLite local (sin configuración adicional)
+- 🔄 Actualizaciones en tiempo real con React Query
+
+## Tecnologías
+
+- **Frontend**: Next.js 16, React 19, TypeScript
+- **Estilos**: Tailwind CSS
+- **Calendario**: React Big Calendar
+- **Formularios**: React Hook Form + Zod
+- **Estado del servidor**: TanStack Query (React Query)
+- **Base de datos**: SQLite (better-sqlite3)
+- **Fechas**: Day.js
+
+## Instalación
+
+Las dependencias ya están instaladas. Si necesitas reinstalar:
+
+```bash
+npm install
+```
+
+## Inicializar Base de Datos
+
+Ejecuta este comando para crear la base de datos con datos de ejemplo:
+
+```bash
+npm run db:seed
+```
+
+Esto creará el archivo `local.db` con:
+- 3 proveedores de ejemplo
+- 5 tipos de servicios
+- Horarios de disponibilidad (Lunes a Viernes, 9AM - 5PM)
+- 3 citas de ejemplo
+
+## Ejecutar en Desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000) en el navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Uso
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Crear una cita
 
-## Learn More
+1. Click en "Nueva Cita" o selecciona un espacio en el calendario
+2. Completa el formulario con los datos del cliente y detalles de la cita
+3. Click en "Guardar cita"
 
-To learn more about Next.js, take a look at the following resources:
+### Ver detalles de una cita
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Click en cualquier cita del calendario
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Cancelar una cita
 
-## Deploy on Vercel
+- Abrir los detalles de la cita
+- Click en "Cancelar cita"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Base de Datos
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+El archivo `local.db` se guarda en la raíz del proyecto.
+
+### Reiniciar la base de datos
+
+```bash
+rm local.db
+npm run db:seed
+```
+
+## API Endpoints
+
+- `GET /api/appointments` - Listar citas
+- `POST /api/appointments` - Crear cita
+- `PUT /api/appointments/[id]` - Actualizar cita
+- `DELETE /api/appointments/[id]` - Cancelar cita
+- `GET /api/availability` - Obtener slots disponibles
+- `GET /api/providers` - Listar proveedores
+- `GET /api/services` - Listar servicios
+
+## Estructura del Proyecto
+
+```
+src/
+├── app/              # Next.js App Router
+├── components/       # Componentes React
+├── db/              # Base de datos SQLite
+├── hooks/           # React Query hooks
+├── lib/             # Utilidades y validaciones
+└── types/           # TypeScript types
+```
+
+## Personalización
+
+### Cambiar horarios de negocio
+
+Edita `src/lib/business-rules.ts`:
+
+```typescript
+export const DEFAULT_BUSINESS_HOURS: BusinessHours = {
+  start: '09:00',
+  end: '17:00',
+  daysOfWeek: [1, 2, 3, 4, 5], // Lunes a Viernes
+};
+```
+
+## Licencia
+
+MIT
